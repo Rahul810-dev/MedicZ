@@ -5,6 +5,8 @@ import {
   Sparkles, Stethoscope, UserRound, Utensils, Moon, Droplets, Footprints,
   MoreHorizontal, ArrowUpRight, Video, X
 } from 'lucide-react'
+import SectionHeading from './components/common/SectionHeading'
+import MetricCard from './components/dashboard/MetricCard'
 
 const navItems = [
   { label: 'Home', icon: Home },
@@ -21,33 +23,6 @@ const services = [
   { label: 'Nutrition', detail: 'Build healthy habits', icon: Utensils, tint: 'bg-orange-100 text-orange-700' },
 ]
 
-function SectionHeading({ title, action }) {
-  return (
-    <div className="mb-3 flex items-center justify-between">
-      <h2 className="text-[16px] font-bold tracking-[-0.3px] text-slate-900">{title}</h2>
-      {action && <button className="text-sm font-semibold text-sky-700 hover:text-sky-900">{action}</button>}
-    </div>
-  )
-}
-
-function MetricCard({ icon: Icon, label, value, unit, note, iconClass, children }) {
-  return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-4 shadow-[0_5px_18px_rgba(39,94,135,0.045)]">
-      <div className="mb-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-          <span className={`grid h-8 w-8 place-items-center rounded-xl ${iconClass}`}><Icon size={17} /></span>
-          {label}
-        </div>
-        <button aria-label={`More ${label} options`} className="text-slate-400"><MoreHorizontal size={19} /></button>
-      </div>
-      <div className="flex items-end gap-1">
-        <span className="text-[28px] font-bold leading-none tracking-tight text-slate-900">{value}</span>
-        <span className="pb-0.5 text-xs font-medium text-slate-500">{unit}</span>
-      </div>
-      {children || <p className="mt-2 text-xs text-slate-500">{note}</p>}
-    </div>
-  )
-}
 
 export default function App() {
   const [activeNav, setActiveNav] = useState('Home')
@@ -61,6 +36,18 @@ export default function App() {
     setShowNotice(true)
     setQuestion('')
   }
+
+  <MetricCard
+    icon={HeartPulse}
+    label="Heart rate"
+    value="76"
+    unit="bpm"
+    iconClass="bg-rose-50 text-rose-500"
+  >
+    <p className="mt-3 text-xs text-emerald-600">
+      Sample reading
+    </p>
+  </MetricCard>
 
   return (
     <div className="min-h-screen bg-[#f3f9ff] pb-24 md:pb-8">

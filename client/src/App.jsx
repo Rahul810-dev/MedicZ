@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import DoctorCard from './components/dashboard/DoctorCard'
 import {
   Activity, Bell, CalendarDays, Check, ChevronRight, Clock3, Dumbbell,
   Heart, HeartPulse, Home, MessageCircle, Pill, Search, Send, ShieldCheck,
@@ -23,6 +24,32 @@ const services = [
   { label: 'Nutrition', detail: 'Build healthy habits', icon: Utensils, tint: 'bg-orange-100 text-orange-700' },
 ]
 
+const doctors = [
+  {
+    name: 'Dr. Sarah Lee',
+    specialty: 'Cardiologist',
+    experience: '12+ years',
+    rating: '4.9',
+    image: '/images/doctors/dr-sarah-lee.png',
+    price: '₹799',
+  },
+  {
+    name: 'Dr. Jonathan Miller',
+    specialty: 'Dermatologist',
+    experience: '10+ years',
+    rating: '4.8',
+    image: '/images/doctors/dr-jonathan-miller.png',
+    price: '₹699',
+  },
+  {
+    name: 'Dr. Emily Carter',
+    specialty: 'Pediatrician',
+    experience: '8+ years',
+    rating: '4.9',
+    image: '/images/doctors/dr-emily-carter.png',
+    price: '₹599',
+  },
+]
 
 export default function App() {
   const [activeNav, setActiveNav] = useState('Home')
@@ -36,18 +63,6 @@ export default function App() {
     setShowNotice(true)
     setQuestion('')
   }
-
-  <MetricCard
-    icon={HeartPulse}
-    label="Heart rate"
-    value="76"
-    unit="bpm"
-    iconClass="bg-rose-50 text-rose-500"
-  >
-    <p className="mt-3 text-xs text-emerald-600">
-      Sample reading
-    </p>
-  </MetricCard>
 
   return (
     <div className="min-h-screen bg-[#f3f9ff] pb-24 md:pb-8">
@@ -154,18 +169,24 @@ export default function App() {
             </section>
 
             {/* Services */}
+                        
+            {/* Featured Specialists */}
             <section>
-              <SectionHeading title="Explore your care" action="See all services" />
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                {services.map(({ label, detail, icon: Icon, tint }) => (
-                  <button key={label} className="group flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 text-left shadow-[0_5px_18px_rgba(39,94,135,0.035)] transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md sm:p-4">
-                    <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${tint}`}><Icon size={21} /></span>
-                    <span className="min-w-0"><span className="block text-sm font-bold text-slate-800">{label}</span><span className="mt-0.5 block text-[11px] text-slate-400">{detail}</span></span>
-                    <ChevronRight size={15} className="ml-auto hidden shrink-0 text-slate-300 group-hover:text-sky-600 sm:block" />
-                  </button>
+              <SectionHeading
+                title="Meet our specialists"
+                action="View all doctors"
+              />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {doctors.map((doctor) => (
+                  <DoctorCard
+                    key={doctor.name}
+                    {...doctor}
+                  />
                 ))}
               </div>
             </section>
+
 
             {/* Medication and appointment */}
             <section className="grid gap-4 xl:grid-cols-[1fr_1.2fr]">
@@ -189,8 +210,12 @@ export default function App() {
               <div className="rounded-[22px] border border-slate-100 bg-white p-5 shadow-[0_5px_18px_rgba(39,94,135,0.045)]">
                 <SectionHeading title="Upcoming appointment" action="All bookings" />
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                  <div className="grid h-[112px] w-full shrink-0 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-sky-100 to-blue-200 sm:w-[112px]">
-                    <div className="grid h-20 w-20 place-items-center rounded-full bg-white/70 text-sky-700"><UserRound size={43} strokeWidth={1.2} /></div>
+                  <div className="h-[130px] w-full shrink-0 overflow-hidden rounded-2xl bg-sky-50 sm:w-[125px]">
+                    <img
+                      src="/images/doctors/dr-sarah-lee.png"
+                      alt="Dr. Sarah Lee - Cardiologist"
+                      className="h-full w-full object-cover object-top"
+                    />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold uppercase tracking-[1.2px] text-sky-700">Cardiology</p>

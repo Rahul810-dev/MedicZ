@@ -6,6 +6,10 @@ import {
   Sparkles, Stethoscope, UserRound, Utensils, Moon, Droplets, Footprints,
   MoreHorizontal, ArrowUpRight, Video, X
 } from 'lucide-react'
+
+import DoctorBooking from './pages/DoctorBooking'
+import Community from './pages/Community'
+
 import SectionHeading from './components/common/SectionHeading'
 import MetricCard from './components/dashboard/MetricCard'
 
@@ -13,6 +17,7 @@ const navItems = [
   { label: 'Home', icon: Home },
   { label: 'Discover', icon: Search },
   { label: 'Bookings', icon: CalendarDays },
+  { label: 'Community', icon: MessageCircle },
   { label: 'My Health', icon: HeartPulse },
   { label: 'Profile', icon: UserRound },
 ]
@@ -26,6 +31,7 @@ const services = [
 
 const doctors = [
   {
+    id: 1,
     name: 'Dr. Sarah Lee',
     specialty: 'Cardiologist',
     experience: '12+ years',
@@ -34,6 +40,7 @@ const doctors = [
     price: '₹799',
   },
   {
+    id: 2,
     name: 'Dr. Jonathan Miller',
     specialty: 'Dermatologist',
     experience: '10+ years',
@@ -42,6 +49,7 @@ const doctors = [
     price: '₹699',
   },
   {
+    id: 3,
     name: 'Dr. Emily Carter',
     specialty: 'Pediatrician',
     experience: '8+ years',
@@ -52,7 +60,22 @@ const doctors = [
 ]
 
 export default function App() {
+  const today = new Date()
+  const fullDate = today.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  })
+
+  const shortDate = today.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).toUpperCase()
+
   const [activeNav, setActiveNav] = useState('Home')
+  const [selectedDoctorId, setSelectedDoctorId] = useState(null)
   const [taken, setTaken] = useState(false)
   const [question, setQuestion] = useState('')
   const [showNotice, setShowNotice] = useState(false)
@@ -104,7 +127,7 @@ export default function App() {
                 <span className="text-xl font-extrabold tracking-tight text-slate-900">MedicZ<span className="text-sky-600">.</span></span>
               </div>
               <div className="hidden lg:block">
-                <p className="text-xs font-medium text-slate-500">Friday, December 25, 2026</p>
+                <p className="text-xs font-medium text-slate-500">{fullDate}</p>  
                 <p className="text-sm font-bold text-slate-800">Your personal health space</p>
               </div>
               <div className="ml-auto flex items-center gap-3">
@@ -117,11 +140,11 @@ export default function App() {
             </div>
           </header>
 
-          <div className="mx-auto max-w-[1100px] space-y-7 px-4 py-7 sm:px-7 lg:px-10 lg:py-9">
+          {activeNav === 'Home' ? (
+             <div className="mx-auto max-w-[1100px] space-y-7 px-4 py-7 sm:px-7 lg:px-10 lg:py-9">
             {/* Greeting and assistant */}
             <section className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
-                <p className="mb-1 text-sm font-medium text-sky-700">FRIDAY, DECEMBER 25</p>
                 <h1 className="text-[29px] font-extrabold tracking-[-1.2px] text-slate-900 sm:text-[34px]">Good morning, Sarah <span>👋</span></h1>
                 <p className="mt-2 text-sm text-slate-500">A little care every day goes a long way.</p>
               </div>
@@ -180,8 +203,12 @@ export default function App() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {doctors.map((doctor) => (
                   <DoctorCard
-                    key={doctor.name}
+                    key={doctor.id}
                     {...doctor}
+                    onViewProfile={() => {
+                      setSelectedDoctorId(doctor.id)
+                      setActiveNav('Discover')
+                    }}
                   />
                 ))}
               </div>
@@ -222,7 +249,7 @@ export default function App() {
                     <h3 className="mt-1 text-lg font-bold text-slate-900">Dr. Sarah Lee</h3>
                     <p className="mt-1 text-xs text-slate-500">Cardiology specialist · Sample profile</p>
                     <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-slate-600">
-                      <span className="flex items-center gap-1"><CalendarDays size={14} /> Tomorrow, Dec 26</span>
+                      <span className="flex items-center gap-1"><CalendarDays size={14} /> {`Tomorrow, ${new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1).toLocaleDateString('en-US', {month: 'short',day: 'numeric',})}`}</span>
                       <span className="flex items-center gap-1"><Clock3 size={14} /> 4:30 PM</span>
                     </div>
                   </div>
@@ -238,7 +265,24 @@ export default function App() {
             <footer className="border-t border-sky-100 pt-5 text-center text-[11px] text-slate-400">
               MedicZ is a product concept. Sample data is for interface demonstration only.
             </footer>
-          </div>
+            </div>
+              ) : activeNav === 'Discover' ? (
+                <DoctorBooking
+                  initialDoctorId={selectedDoctorId}
+                  onInitialDoctorHandled={() => setSelectedDoctorId(null)}
+                />
+              ) : activeNav === 'Community' ? (
+                <Community />
+              ) : (
+                <div className="mx-auto max-w-[1100px] px-4 py-7 sm:px-7 lg:px-10">
+                  <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+                    <h2 className="text-xl font-bold text-slate-900">{activeNav}</h2>
+                    <p className="mt-2 text-sm text-slate-500">
+                      This section is coming soon.
+                    </p>
+                  </div>
+                </div>
+              )}
         </main>
       </div>
 
